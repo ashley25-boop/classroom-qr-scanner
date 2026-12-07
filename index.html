@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classroom QR Scanner</title>
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f5fa;
+      color: #243047;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      background: #263d68;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    #reader {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    #result {
+      margin-top: 15px;
+      padding: 12px;
+      background: #edf2fa;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>🏆 Classroom QR Scanner</h2>
+    <p>Camera permission test</p>
+
+    <button onclick="startScanner()">
+      START CAMERA
+    </button>
+
+    <div id="reader"></div>
+
+    <div id="result">
+      No QR code scanned yet.
+    </div>
+  </div>
+
+  <script>
+    let scanner = null;
+
+    async function startScanner() {
+      if (scanner) return;
+
+      scanner = new Html5Qrcode("reader");
+
+      try {
+        await scanner.start(
+          { facingMode: "environment" },
+          {
+            fps: 10,
+            qrbox: { width: 230, height: 230 }
+          },
+          decodedText => {
+            document.getElementById("result").textContent =
+              "QR Code detected: " + decodedText;
+
+            scanner.pause(true);
+          },
+          errorMessage => {}
+        );
+      } catch (error) {
+        document.getElementById("result").textContent =
+          "Camera error: " + error;
+        scanner = null;
+      }
+    }
+  </script>
+</body>
+</html>
