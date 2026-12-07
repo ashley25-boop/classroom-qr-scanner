@@ -70,6 +70,9 @@
 
   <script>
     let scanner = null;
+    let dashboardWindow = null;
+
+    const DASHBOARD_URL = "https://script.google.com/macros/s/AKfycbw4rA6-f2_5-MlHYRRh8Gdy2TdoyDJ3rVQSLr_Lntq-1sK80RlinBJB85lUxy1jBdI/exec";
 
     async function startScanner() {
       if (scanner) return;
@@ -84,11 +87,27 @@
             qrbox: { width: 230, height: 230 }
           },
           decodedText => {
-            document.getElementById("result").textContent =
-              "QR Code detected: " + decodedText;
+  document.getElementById("result").textContent =
+    "QR Code detected: " + decodedText;
 
-            scanner.pause(true);
-          },
+  if (
+    dashboardWindow &&
+    !dashboardWindow.closed
+  ) {
+    dashboardWindow.postMessage(
+      {
+        type: "COUPON_SCANNED",
+        code: decodedText
+      },
+      "*"
+    );
+  } else {
+    document.getElementById("result").textContent =
+      "QR detected, but the reward dashboard is not open.";
+  }
+
+  scanner.pause(true);
+},
           errorMessage => {}
         );
       } catch (error) {
