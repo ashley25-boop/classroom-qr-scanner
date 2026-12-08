@@ -60,19 +60,38 @@
     <button onclick="startScanner()">
       START CAMERA
     </button>
+    <button onclick="openDashboard()">
+  OPEN REWARD DASHBOARD
+</button>
 
     <div id="reader"></div>
 
     <div id="result">
       No QR code scanned yet.
     </div>
-  </div>
+  </div
 
   <script>
     let scanner = null;
     let dashboardWindow = null;
 
     const DASHBOARD_URL = "https://script.google.com/macros/s/AKfycbw4rA6-f2_5-MlHYRRh8Gdy2TdoyDJ3rVQSLr_Lntq-1sK80RlinBJB85lUxy1jBdI/exec";
+    
+    function openDashboard() {
+  dashboardWindow = window.open(
+    DASHBOARD_URL,
+    "rewardDashboard"
+  );
+
+  if (!dashboardWindow) {
+    document.getElementById("result").textContent =
+      "Please allow pop-ups for this website.";
+    return;
+  }
+
+  document.getElementById("result").textContent =
+    "Reward dashboard opened. You can now scan coupons.";
+}
 
     async function startScanner() {
       if (scanner) return;
